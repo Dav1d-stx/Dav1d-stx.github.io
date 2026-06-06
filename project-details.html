@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Project Specification | David Korunoski</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="index.html" class="logo">DK<span>.dev</span></a>
+            <a href="index.html#projects" class="back-home">&larr; Back to Projects</a>
+        </div>
+    </nav>
+
+    <main class="details-container">
+        <article class="spec-sheet">
+            <div id="project-content">
+                <h1 id="proj-title">Project Specification Sheet</h1>
+                <p class="meta-tag" id="proj-tag">Systems Engineering</p>
+                <hr class="divider">
+                <div class="spec-body" id="proj-body">
+                    <p>Please select a specific project from the main hub to review its development parameters, system architecture mappings, and core code execution components.</p>
+                </div>
+            </div>
+        </article>
+    </main>
+
+    <script>
+        const urlParams = new URLSearchParams(window.location.search);
+        const project = urlParams.get('project');
+
+        const projectData = {
+            museum: {
+                title: "Museum Management System",
+                tag: "Full-Stack Deployment & Session Security",
+                body: `<h3>Architectural Overview</h3><p>Deployed on a remote live cloud environment via InfinityFree, managing dedicated directory spaces and public asset routing configurations directly inside remote hosting blocks.</p>
+                       <h3>Backend Infrastructure</h3><p>Engineered comprehensive backend data controllers handling raw web transactions utilizing procedural PHP linked to localized MySQL server pipelines.</p>
+                       <h3>Security Profiling</h3><p>Implemented secure administrative session validation rules across file trees, completely mitigating malicious client-side dashboard URL injections.`
+            },
+            seaport: {
+                title: "Seaport Operations Relational System",
+                tag: "Database Design & Optimization",
+                body: `<h3>Schema Engineering</h3><p>Designed a complex relational structure tracing regional Balkan seaports, shipping metrics, transport vessels, voyages, and employee metrics using strict relational modeling guidelines.</p>
+                       <h3>Analytical Query Profiles</h3><p>Authored 16 structural optimization-focused T-SQL query routines making extensive use of combined Inner/Left Joins, correlated sub-selections, and aggregate constraints handling conditional filtering configurations.</p>
+                       <h3>View Encapsulation</h3><p>Mapped isolated view abstractions directly inside phpMyAdmin matrices to dynamically expose critical live metrics, such as berth availability arrays.`
+            },
+            library: {
+                title: "Library Management System Specification",
+                tag: "Software Engineering System Architecture",
+                body: `<h3>System Architecture</h3><p>Detailed a rigorous 10-page structural software blueprint specifying an explicit 3-Layered Structural Engineering Framework to clearly split rendering, processing logic, and raw database transactions.</p>
+                       <h3>UML Engineering Models</h3><p>Constructed 5 functional Unified Modeling Language diagrams mapping end-to-end data sequencing steps, user actions, and structural application domain class trees.</p>
+                       <h3>QA Roadmapping</h3><p>Formulated concrete functional feature arrays isolating Minimum Viable Product parameters matched directly with systemic unit testing strategies.`
+            }
+        };
+
+        if(project && projectData[project]) {
+            document.getElementById('proj-title').innerText = projectData[project].title;
+            document.getElementById('proj-tag').innerText = projectData[project].tag;
+            document.getElementById('proj-body').innerHTML = projectData[project].body;
+            document.title = projectData[project].title + " | Project Details";
+        }
+    </script>
+</body>
+</html>
